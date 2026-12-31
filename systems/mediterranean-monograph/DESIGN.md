@@ -76,7 +76,7 @@ colors:
   hairline-hc-dark: "#73859e"
   border-hc-dark: "#a6b5ca"
   selection-hc-dark: "#591b2c"
-  chart-2-hc-dark: "#96cdf5"
+  chart-2-hc-dark: "#66b8ff"
   danger-hc-dark: "#3b131b"
   danger-line-hc-dark: "#ffadad"
   caution-hc-dark: "#29200b"
@@ -258,7 +258,7 @@ Four themes sharing the universal `TORRES.` token contract (`light`, `dark`, `hc
 | `hairline` | #cbc3b6 | #293a52 | #6e6a62 | #73859e | 1px rules, table dividers, marginalia divider |
 | `border` | #7d786f | #6f829c | #47443f | #a6b5ca | Control edges, framed plates, double rules |
 | `selection` | #f3d7de | #591b2c | #f3d7de | #591b2c | Text selection fill |
-| `chart-2` | #225588 | #6eb5ea | #163d66 | #96cdf5 | Maritime Blue: charts-only comparison series paired with Oxblood |
+| `chart-2` | #225588 | #6eb5ea | #163d66 | #66b8ff | Maritime Blue: charts-only comparison series paired with Oxblood |
 | `danger` | #fae0e0 | #471c24 | #fae0e0 | #3b131b | Danger warning background (always icon + stripe distinct from Oxblood) |
 | `danger-line` | #a81d1d | #f58a8a | #7d1111 | #ffadad | Danger left stripe, octagon icon, HC perimeter |
 | `caution` | #f7ebbf | #352c14 | #f7ebbf | #29200b | Caution warning background |

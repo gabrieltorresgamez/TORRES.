@@ -23,7 +23,7 @@ colors:
   hairline: "#c0cac3"
   border: "#687870"
   selection: "#c9efe3"
-  chart-2: "#355898"
+  chart-2: "#8f5b00"
   danger: "#f8dedc"
   danger-line: "#b0241d"
   caution: "#f5e9be"
@@ -41,7 +41,7 @@ colors:
   hairline-dark: "#293832"
   border-dark: "#657d73"
   selection-dark: "#134a3b"
-  chart-2-dark: "#7caaf0"
+  chart-2-dark: "#e8a84a"
   danger-dark: "#471e1e"
   danger-line-dark: "#f28880"
   caution-dark: "#342c12"
@@ -59,7 +59,7 @@ colors:
   hairline-hc-light: "#5c6b63"
   border-hc-light: "#35423c"
   selection-hc-light: "#c9efe3"
-  chart-2-hc-light: "#1f3e78"
+  chart-2-hc-light: "#6b3d00"
   danger-hc-light: "#f8dedc"
   danger-line-hc-light: "#801510"
   caution-hc-light: "#f5e9be"
@@ -77,7 +77,7 @@ colors:
   hairline-hc-dark: "#6e857b"
   border-hc-dark: "#9eb5ab"
   selection-hc-dark: "#134a3b"
-  chart-2-hc-dark: "#a1c4ff"
+  chart-2-hc-dark: "#f5c469"
   danger-hc-dark: "#3b1313"
   danger-line-hc-dark: "#ffaea8"
   caution-hc-dark: "#29200a"
@@ -262,7 +262,7 @@ Four themes sharing the universal `TORRES.` token contract (`light`, `dark`, `hc
 | `hairline` | #c0cac3 | #293832 | #5c6b63 | #6e857b | Desktop coordinate grid, inactive window borders, panel frames |
 | `border` | #687870 | #657d73 | #35423c | #9eb5ab | Active window border, hatched title bar lines, controls |
 | `selection` | #c9efe3 | #134a3b | #c9efe3 | #134a3b | Text selection fill |
-| `chart-2` | #355898 | #7caaf0 | #1f3e78 | #a1c4ff | Instrument Denim: charts-only comparison series |
+| `chart-2` | #8f5b00 | #e8a84a | #6b3d00 | #f5c469 | Instrument Amber: charts-only comparison series (CVD-safe vs. Viridian across protan/deutan/tritan) |
 | `danger` | #f8dedc | #471e1e | #f8dedc | #3b1313 | Danger warning background |
 | `danger-line` | #b0241d | #f28880 | #801510 | #ffaea8 | Danger left stripe, octagon icon, HC perimeter |
 | `caution` | #f5e9be | #342c12 | #f5e9be | #29200a | Caution warning background |
