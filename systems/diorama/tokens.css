@@ -1,0 +1,250 @@
+/* TORRES. — Diorama
+   Cozy isometric game HUD & menu system (sofa.fuet.ch / SofaLobby).
+   Load foundation/foundation.css before this file. */
+
+:root, [data-theme="light"] {
+  --accent: #b64236;
+  --accent-hover: #9c362c;
+  --on-accent: #ffffff;
+  --link: #a6362b;
+  --ink: #2a2a33;
+  --ink-muted: #595854;
+  --canvas: #fff8e7;
+  --canvas-soft: #efe5cc;
+  --surface-raised: #ffffff;
+  --hairline: #d6ccb6;
+  --border: #2a2a33;
+  --selection: #f6c84a;
+  --chart-2: #1e6da3;
+  --danger: #fce2df;
+  --danger-line: #b64236;
+  --caution: #fdf0c2;
+  --caution-line: #825e00;
+  --gold: #f6c84a;
+  --gold-soft: #fff1c2;
+  --meadow: #8fcf5a;
+  --sea: #4a9fd8;
+  --backdrop: rgb(42 42 51 / 0.45);
+  --elevation-2: 0 3px 0 var(--border);
+  --elevation-3: 0 5px 0 var(--border);
+}
+
+[data-theme="dark"] {
+  --accent: #ef7467;
+  --accent-hover: #f58d82;
+  --on-accent: #1d1e27;
+  --link: #ef7467;
+  --ink: #fff8e7;
+  --ink-muted: #c4beaf;
+  --canvas: #1d1e27;
+  --canvas-soft: #282936;
+  --surface-raised: var(--canvas-soft);
+  --hairline: #3e4052;
+  --border: #9f9ba8;
+  --selection: #5e4710;
+  --chart-2: #74bce8;
+  --danger: #4b2020;
+  --danger-line: #f58b82;
+  --caution: #3c3112;
+  --caution-line: #e8c454;
+  --gold: #f6c84a;
+  --gold-soft: #3c3318;
+  --meadow: #8fcf5a;
+  --sea: #4a9fd8;
+  --backdrop: rgb(0 0 0 / 0.65);
+  --elevation-2: 0 3px 0 #0c0d12;
+  --elevation-3: 0 5px 0 #0c0d12;
+}
+
+[data-theme="hc-light"] {
+  --accent: #822017;
+  --accent-hover: #661710;
+  --on-accent: #ffffff;
+  --link: #822017;
+  --ink: #1a1a22;
+  --ink-muted: #3f3e3b;
+  --canvas: #fffcf4;
+  --canvas-soft: #efe6cf;
+  --surface-raised: #ffffff;
+  --hairline: #666259;
+  --border: #1a1a22;
+  --selection: #f6c84a;
+  --chart-2: #134d78;
+  --danger: #fce2df;
+  --danger-line: #822017;
+  --caution: #fdf0c2;
+  --caution-line: #573f00;
+  --gold: #f6c84a;
+  --gold-soft: #fff1c2;
+  --backdrop: rgb(26 26 34 / 0.55);
+  --elevation-2: 0 3px 0 var(--border);
+  --elevation-3: 0 5px 0 var(--border);
+}
+
+[data-theme="hc-dark"] {
+  --accent: #ff9e94;
+  --accent-hover: #ffb8b0;
+  --on-accent: #111218;
+  --link: #ff9e94;
+  --ink: #ffffff;
+  --ink-muted: #d6d0c3;
+  --canvas: #111218;
+  --canvas-soft: #1b1c26;
+  --surface-raised: var(--canvas-soft);
+  --hairline: #7e7b8a;
+  --border: #e0dbd0;
+  --selection: #4f3b0c;
+  --chart-2: #9cd4f7;
+  --danger: #3d1414;
+  --danger-line: #ffada6;
+  --caution: #2b2109;
+  --caution-line: #f5d268;
+  --gold: #f6c84a;
+  --gold-soft: #3a2e0d;
+  --backdrop: rgb(0 0 0 / 0.78);
+  --elevation-2: 0 3px 0 #000000;
+  --elevation-3: 0 5px 0 #000000;
+}
+
+:root {
+  /* Game HUD overrides (see DESIGN.md -> Overrides) */
+  --control-height: 3rem;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --font-display: 'Pixelify Sans Variable', system-ui, sans-serif;
+  --font-sans: 'Rubik Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Override: double white + ink focus ring stays legible over every island tile */
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 5px var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+/* Habbo / isometric block HUD primitives */
+.diorama-panel {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--elevation-3);
+  overflow: hidden;
+}
+
+.diorama-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink);
+  color: var(--canvas);
+  border-bottom: 2px solid var(--border);
+  font: 700 1.25rem/1.1 var(--font-display);
+}
+
+.diorama-bar--brand {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.diorama-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  color: var(--ink);
+  font: 600 0.9375rem/1.2 var(--font-sans);
+  box-shadow: var(--elevation-2);
+  cursor: pointer;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.diorama-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.diorama-btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.22), var(--elevation-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .diorama-btn:hover { background: var(--surface-raised); }
+  .diorama-btn--primary:hover { background: var(--accent-hover); }
+}
+
+.diorama-tray {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--canvas-soft);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: inset 0 2px 0 rgb(42 42 51 / 0.14), 0 4px 0 var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diorama-btn { transition: none; }
+  .diorama-btn:active { transform: none; }
+}
+
+/* Self-hosted SIL OFL 1.1 fonts (latin + latin-ext) */
+@font-face {
+  font-family: 'Pixelify Sans Variable';
+  src: url('fonts/pixelify-sans-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Pixelify Sans Variable';
+  src: url('fonts/pixelify-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Rubik Variable';
+  src: url('fonts/rubik-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Rubik Variable';
+  src: url('fonts/rubik-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Rubik Variable';
+  src: url('fonts/rubik-latin-ext-wght-italic.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Rubik Variable';
+  src: url('fonts/rubik-latin-wght-italic.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
