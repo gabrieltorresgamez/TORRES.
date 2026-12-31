@@ -5,13 +5,40 @@ The MIT License in LICENSE covers the code, tokens and documentation in this
 repository. It does not cover the following.
 
 Marks and wordmarks
-  The marks in assets/Logos/ (an uppercase F, A or T on an orange square) and
-  the wordmarks FUET., ARC., TORRES. and TORRES OS. identify Gabriel Torres
+  The marks in systems/*/assets/ and the wordmarks TORRES, DRYLINE, FUET, ARC,
+  and TORRES OS (including their system-specific variants such as TORRES / ZH,
+  DRYLINE / CH, FUET ed., TORRES №, and [TORRES_OS.]) identify Gabriel Torres
   Gamez's sites and work. They are not licensed for reuse; all rights are
   reserved. Do not use them to identify your own work.
 
-Fonts
-  Bricolage Grotesque, in fonts/ and downloads/fonts/, is
+Fonts (all licensed under the SIL Open Font License, Version 1.1)
+  Schibsted Grotesk, in systems/alpine-survey/fonts/, is
+  Copyright 2023 The Schibsted-Grotesk Project Authors
+  (https://github.com/schibsted/schibsted-grotesk).
+  See systems/alpine-survey/licenses/Schibsted-Grotesk-OFL.txt.
+
+  IBM Plex Mono, in systems/alpine-survey/fonts/, is
+  Copyright 2017 IBM Corp. with Reserved Font Name "Plex".
+  See systems/alpine-survey/licenses/IBM-Plex-Mono-OFL.txt.
+
+  Source Serif 4, in systems/mediterranean-monograph/fonts/, is
+  Copyright 2014 The Source Serif 4 Project Authors
+  (https://github.com/adobe-fonts/source-serif).
+  See systems/mediterranean-monograph/licenses/Source-Serif-4-OFL.txt.
+
+  Source Sans 3, in systems/mediterranean-monograph/fonts/, is
+  Copyright 2010-2020 Adobe with Reserved Font Name "Source".
+  See systems/mediterranean-monograph/licenses/Source-Sans-3-OFL.txt.
+
+  Source Code Pro, in systems/mediterranean-monograph/fonts/, is
+  Copyright 2010, 2012 Adobe Systems Incorporated with Reserved Font Name "Source".
+  See systems/mediterranean-monograph/licenses/Source-Code-Pro-OFL.txt.
+
+  B612 and B612 Mono, in systems/lab-instrument/fonts/, are
+  Copyright 2012 The B612 Project Authors (https://github.com/polarsys/b612).
+  See systems/lab-instrument/licenses/B612-OFL.txt.
+
+  Bricolage Grotesque, in systems/classic/fonts/ and systems/classic/downloads/fonts/, is
   Copyright 2022 The Bricolage Grotesque Project Authors
-  (https://github.com/ateliertriay/bricolage) and is licensed under the SIL Open
-  Font License, Version 1.1. See licenses/Bricolage-Grotesque-OFL.txt.
+  (https://github.com/ateliertriay/bricolage).
+  See systems/classic/licenses/Bricolage-Grotesque-OFL.txt.

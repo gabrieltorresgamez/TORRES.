@@ -1,0 +1,192 @@
+/* TORRES. — Alpine Survey
+   Swisstopo & Zürich civic cartography (dryline.ch).
+   Load foundation/foundation.css before this file. */
+
+:root, [data-theme="light"] {
+  --accent: #1545c2;
+  --on-accent: #f5f6f2;
+  --link: #1545c2;
+  --ink: #13181c;
+  --ink-muted: #525d66;
+  --canvas: #f5f6f2;
+  --canvas-soft: #e9ece5;
+  --surface-raised: #ffffff;
+  --hairline: #c6cdd1;
+  --border: #6f7c85;
+  --selection: #d4e2ff;
+  --chart-2: #9c5c00;
+  --danger: #fae2e1;
+  --danger-line: #b52026;
+  --caution: #f6ecc4;
+  --caution-line: #7d5d00;
+  --backdrop: rgb(19 24 28 / 0.58);
+  --elevation-2: 0 8px 20px -12px rgb(19 24 28 / 0.28);
+  --elevation-3: 0 22px 42px -14px rgb(19 24 28 / 0.38);
+}
+
+[data-theme="dark"] {
+  --accent: #6ea2ff;
+  --on-accent: #09111f;
+  --link: #6ea2ff;
+  --ink: #f0f3f0;
+  --ink-muted: #9eabb5;
+  --canvas: #101519;
+  --canvas-soft: #171f25;
+  --surface-raised: var(--canvas-soft);
+  --hairline: #2a3640;
+  --border: #6c7d8a;
+  --selection: #1b3668;
+  --chart-2: #e8ad4a;
+  --danger: #471c20;
+  --danger-line: #f58a8e;
+  --caution: #362c11;
+  --caution-line: #e0bc55;
+  --backdrop: rgb(0 0 0 / 0.72);
+  --elevation-2: 0 8px 20px -12px rgb(0 0 0 / 0.65);
+  --elevation-3: 0 22px 42px -14px rgb(0 0 0 / 0.85);
+}
+
+[data-theme="hc-light"] {
+  --accent: #0d2f8f;
+  --on-accent: #ffffff;
+  --link: #0d2f8f;
+  --ink: #0a0e12;
+  --ink-muted: #39434a;
+  --canvas: #ffffff;
+  --canvas-soft: #edf0eb;
+  --surface-raised: var(--canvas);
+  --hairline: #65727b;
+  --border: #39434a;
+  --selection: #d4e2ff;
+  --chart-2: #734200;
+  --danger: #fae2e1;
+  --danger-line: #851218;
+  --caution: #f6ecc4;
+  --caution-line: #543e00;
+  --backdrop: rgb(10 14 18 / 0.65);
+  --elevation-2: 0 8px 20px -12px rgb(10 14 18 / 0.35);
+  --elevation-3: 0 22px 42px -14px rgb(10 14 18 / 0.45);
+}
+
+[data-theme="hc-dark"] {
+  --accent: #9cc0ff;
+  --on-accent: #090d10;
+  --link: #9cc0ff;
+  --ink: #ffffff;
+  --ink-muted: #c7d2da;
+  --canvas: #090d10;
+  --canvas-soft: #11181e;
+  --surface-raised: var(--canvas-soft);
+  --hairline: #7b8c99;
+  --border: #a8b7c4;
+  --selection: #1b3668;
+  --chart-2: #f5c66c;
+  --danger: #3b1317;
+  --danger-line: #ffadb0;
+  --caution: #2a210a;
+  --caution-line: #f2cf68;
+  --backdrop: rgb(0 0 0 / 0.78);
+  --elevation-2: 0 8px 20px -12px rgb(0 0 0 / 0.7);
+  --elevation-3: 0 22px 42px -14px rgb(0 0 0 / 0.9);
+}
+
+:root {
+  /* Terminal tokens (always dark, WCAG AAA) */
+  --terminal-ground: #0e1317;
+  --terminal-bar: #151c22;
+  --terminal-rule: #2b3742;
+  --terminal-amber: #f0be67;
+  --terminal-green: #7fd4a8;
+  --terminal-blue: #7fb2ff;
+
+  /* Sharp architectural radii */
+  --radius: 2px;
+  --radius-sm: 2px;
+
+  /* Typography voices */
+  --font-display: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* Self-hosted SIL OFL 1.1 fonts (latin + latin-ext) */
+@font-face {
+  font-family: 'Schibsted Grotesk Variable';
+  src: url('fonts/schibsted-grotesk-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk Variable';
+  src: url('fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk Variable';
+  src: url('fonts/schibsted-grotesk-latin-ext-wght-italic.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk Variable';
+  src: url('fonts/schibsted-grotesk-latin-wght-italic.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/ibm-plex-mono-latin-ext-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
