@@ -2,7 +2,27 @@
 
 Every design system in `systems/` has its own visual world—palette, typography, corner geometry, wordmark, and surface character—so each site fits its real domain instead of looking homogenized.
 
-This file defines the **shared engineering, accessibility, layout, and interaction contract** that every system in `TORRES.` obeys. A site loads [`foundation/foundation.css`](foundation/foundation.css) alongside its chosen `systems/<name>/tokens.css`.
+This file defines the **shared engineering, accessibility, layout, and interaction contract** across `TORRES.`, split into **Hard Invariants** (never overridden) and **Shared Defaults** (explicitly overridable when a system's medium requires it). A site loads [`foundation/foundation.css`](foundation/foundation.css) alongside its chosen `systems/<name>/tokens.css`.
+
+## Contract Tiers & Override Rule
+
+### Hard Invariants *(never overridden)*
+
+Every system in `TORRES.` must preserve these without exception:
+
+- **Accessibility & contrast:** Brand themes pass WCAG AA (`≥ 4.5:1` body/links, `≥ 3:1` controls/borders); high-contrast themes (`hc-light`, `hc-dark`) pass WCAG AAA (`≥ 7:1` text, `≥ 3:1` hairlines/borders, `≥ 4.5:1` warning lines); keyboard focus is visibly indicated on every background; hover styles sit behind `@media (hover: hover) and (pointer: fine)`; `prefers-reduced-motion` disables scaling/intros.
+- **Shared token interface:** Every system defines the same semantic CSS custom property names across all four themes (`light`, `dark`, `hc-light`, `hc-dark`).
+- **Self-hosted independence:** Load no third-party font CDNs or tracking; every bundled font carries its license in `licenses/` and attribution in `NOTICE`.
+- **Content & semantics:** Explicit `lang` (`de`/`en`), tabular numerals on numeric columns, no emoji-as-icons, and warning tokens reserved strictly for real `danger`/`caution` states.
+
+### Shared Defaults *(overridable by any system)*
+
+Surface mechanics below—`1px` borders, flat shadowless buttons, single outer focus ring, `2.75rem` control height, `40rem` reading column, and theme-switcher UI—are **shared defaults**, not rigid laws.
+
+When a system's domain genuinely calls for a different mechanic (e.g., glove touch targets on an outdoor app, hatched window chrome on a desktop OS, or `2px` ink outlines + hard block press + double focus ring on a game HUD):
+
+1. Declare the override explicitly under an **`Overrides`** section in `systems/<name>/DESIGN.md`—stating **what** changed, **why** the world requires it, and **how** accessibility is preserved.
+2. Scope the CSS override inside `systems/<name>/tokens.css` (which loads after `foundation/foundation.css`), leaving all other systems untouched.
 
 ## Shared Token Contract
 

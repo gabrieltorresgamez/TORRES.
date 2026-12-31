@@ -11,6 +11,7 @@ Rather than forcing an outdoor route planner, a bilingual editorial archive, and
 | [**Alpine Survey**](systems/alpine-survey/DESIGN.md) | `dryline.ch` | Mineral chalk `#f5f6f2` / Alpine slate `#101519` / Survey Cobalt `#1545c2` (`#6ea2ff` dark) | Schibsted Grotesk + IBM Plex Mono (data only) | Swisstopo × Zürich civic cartography; sharp `2px` corners, flat outdoor-legible UI, high danger-vs-accent separation |
 | [**Mediterranean Monograph**](systems/mediterranean-monograph/DESIGN.md) | `fuet.ch`, `arc.fuet.ch` | Unbleached linen `#f4f1eb` / Prussian Midnight `#0e1622` / Rioja Oxblood `#8f1d38` (`#ee6b86` dark) | Source Serif 4 + Source Sans 3 + Source Code Pro | Zürich × Barcelona architectural print; double hairline rules, asymmetric marginalia, italic `ed.` / `№` wordmarks |
 | [**Lab Instrument**](systems/lab-instrument/DESIGN.md) | `torres.swiss` | Anodized putty `#ecefe9` + white plate `#f8faf6` / Gunmetal pine `#0f1513` / Signal Viridian `#0b6e55` (`#2fd1a3` dark) | B612 + B612 Mono | Post-Brauncore technical workstation; `4px` machined corners, desktop coordinate grid, hatched active window chrome |
+| [**Diorama**](systems/diorama/DESIGN.md) | `sofa.fuet.ch` | Sunlit buttercream `#fff8e7` / Evening lantern `#1d1e27` / Brick-roof red `#b64236` (`#ef7467` dark) | Pixelify Sans + Rubik | Cozy isometric game HUD; `2px` ink outlines, Habbo window title bars, physical `3px` block press, recessed hotbar tray |
 | [**Classic**](systems/classic/DESIGN.md) *(archive)* | Original baseline | Cream `#fffefb` / Coffee `#1a1210` / Electric Orange `#ff4f00` | Bricolage Grotesque + system-ui | Preserved original snapshot from earlier iterations |
 
 ## Repository Structure
@@ -37,6 +38,12 @@ TORRES./
     │   ├── licenses/
     │   └── assets/
     ├── lab-instrument/
+    │   ├── DESIGN.md
+    │   ├── tokens.css
+    │   ├── fonts/
+    │   ├── licenses/
+    │   └── assets/
+    ├── diorama/
     │   ├── DESIGN.md
     │   ├── tokens.css
     │   ├── fonts/
