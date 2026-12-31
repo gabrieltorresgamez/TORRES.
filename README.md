@@ -11,7 +11,7 @@ Every rule below states the one TORRES. way.
 
 - **Plain, calm, reader first.** Nothing competes with the content: no prompts, no cards, no decoration, no tracking.
 - **Sentence case everywhere.** Headings, labels and buttons are sentence case at normal tracking. Never set text in uppercase with wide letter spacing. The one exception is the wordmark, which is always uppercase, at normal tracking.
-- **First person, informal.** The author speaks as "I" ("Hi, I'm Gabo."). Texts are German or English; set `lang` on every text so hyphenation and screen readers are right.
+- **First person on personal sites, second person in tools.** On personal sites, talks and documents the author speaks as "I" ("Hi, I'm Gabo."). Interactive tools and apps speak plainly to the user as "you", never "I". Texts are German or English; set `lang` on every text so hyphenation and screen readers are right.
 - **No emoji, no exclamation-mark marketing.** Let the content carry the tone.
 - **Short, concrete headings.** "Uncovering Crypto Scams with Reddit Data", "Wie ich mit Notion mein Lernen plane", "Work experience".
 
@@ -26,7 +26,7 @@ Four themes from one set of names: `light` (cream), `dark` (coffee), and their h
 
 ### Rules
 
-- **One accent.** `accent` (Electric Orange, #ff4f00) is the only accent colour. It marks one thing of each kind: the wordmark's full stop, the one primary button, the focus ring, the caret, the hover underline, a key number. Everything else is coffee, cream or grey. Add no second accent; charts are the one exception (see Charts).
+- **One accent.** `accent` (Electric Orange, #ff4f00) is the only accent colour. It marks one thing of each kind: the wordmark's full stop, the one primary button, the focus ring, the caret, the hover underline, a key number. Everything else is coffee, cream or grey. The only exceptions are charts (`chart-blue`), semantic warnings (`danger` and `caution`, never for anything else) and terminals.
 - **Large orange only on cream.** `accent` reaches only 3.27:1 on the light `canvas`: in the light theme use it for large text (24px and up), fills, marks and focus rings, never for body-size text. Body-size links use `link` (Burnt Orange #c2410c in light, Electric Orange in dark).
 - **Text on orange is `on-accent`.** Coffee on Electric Orange (5.4:1). Never put cream on #ff4f00 (3.3:1).
 - **Four values.** Add a new colour with one value per theme (`light`, `dark`, `hc-light`, `hc-dark`), never for one theme only, and check all four.
@@ -69,7 +69,7 @@ The visitor's pick wins. On Auto, the theme follows their system: light or dark 
 ```
 
 - **`color-scheme` follows the theme,** so form controls and scrollbars are dark in the dark themes.
-- **The select:** a native `<select aria-label="Theme">` at the right end of the masthead, with four options: `auto` "Auto", `light` "Light", `dark` "Dark", `hc` "High contrast". On load it shows the saved choice (Auto when there is none); on change it saves the value under `theme` and calls `applyTheme()`. It is hidden until its script runs, so it never appears without working.
+- **The select:** a native `<select aria-label="Theme">` at the right end of the masthead, with four options: `auto` "Auto", `light` "Light", `dark` "Dark", `hc` "High contrast". On load it shows the saved choice (Auto when there is none); on change it saves the value under `theme` and calls `applyTheme()`. It is hidden until its script runs, so it never appears without working. Interactive apps with dense headers may place it inside a Settings popover, while standalone reading pages (such as a privacy or sources page) keep it in the masthead.
 - **The select's look:** 2.75rem high, text in the `meta` style, `canvas` ground, `ink` text, a 1px `border` edge, `radius-sm` corners, padding 0 2rem 0 0.75rem, `appearance: none` with a chevron in `currentColor` (no image, no gradient), and the one focus ring (see States).
 - **A site that is dark by design** has no select and sets `scheme` to `'dark'` always; `hc-dark` still follows the visitor's contrast setting.
 - **Without JavaScript** the page shows `light`.
@@ -86,11 +86,12 @@ Rules:
 - Set running text in `body` (18px, line height 1.6) in a column of about 70 characters; `text-wrap: pretty` on paragraphs, `text-wrap: balance` on headings.
 - Use `hero` once per page or slide at most, for a name or a title that owns the screen. On the web make it and `display` fluid: `clamp(3rem, min(6.6vw, 10vh), 6rem)` and `clamp(2.25rem, 7vw, 3.5rem)`.
 - Use tabular figures (`font-variant-numeric: tabular-nums`) for numerals in columns, years and clocks.
+- `label` (`13px`) is the floor for UI text; tiny embedded graphics (such as numbered dots on a mini map) may size to fit their symbol, and high-glare outdoor status headlines may step up slightly from `section` when readability requires it.
 - Load no other web font: no Inter, no third family, nothing from a font service.
 
 ## Spacing and layout
 
-Spacing comes from one scale, named by quarter-rems: `space-2` (0.5rem), `space-3` (0.75rem), `space-4` (1rem), `space-5` (1.25rem), `space-6` (1.5rem), `space-8` (2rem), `space-10` (2.5rem), `space-12` (3rem), `space-16` (4rem). Take every margin, gap and padding from it.
+Spacing comes from one scale, named by quarter-rems: `space-1` (0.25rem, compact app micro-gaps), `space-2` (0.5rem), `space-3` (0.75rem), `space-4` (1rem), `space-5` (1.25rem), `space-6` (1.5rem), `space-8` (2rem), `space-10` (2.5rem), `space-12` (3rem), `space-16` (4rem). Take every margin, gap and padding from it.
 
 - Separate things with space first, then a `canvas-soft` panel, then a 1px `hairline`, in that order of preference.
 - Use `space-5` as the default gap between blocks (1.25em between paragraphs in running text) and between items in a bulleted list, `space-3` inside a component, `space-10` between entries in a list of posts or projects, `space-12` between sections.
@@ -101,13 +102,13 @@ Spacing comes from one scale, named by quarter-rems: `space-2` (0.5rem), `space-
 
 ## Shapes and borders
 
-- Use two radii and nothing else: `radius` (12px) for images, panels, code blocks, windows and the primary button; `radius-sm` (6px) for controls, inline code, sidebar links and small icons. No pills, no circles.
-- Lines (rules, borders, outlines) are always 1px. Icons are the exception: 1.5px strokes, and corners of their own.
-- No gradients.
+- Use two radii and nothing else: `radius` (12px) for images, panels, code blocks, windows and the primary button; `radius-sm` (6px) for reading-site controls, inline code, small tags, sidebar links and small icons. Interactive apps that place secondary buttons and inputs beside primary buttons may unify all controls on `radius` (`12px`) so adjacent buttons match.
+- **No pill buttons, no decorative circles, no decorative gradients.** True circles (`50%`) are allowed for functional geometry: slider thumbs, chart scrubbers and map markers. CSS `linear-gradient` is allowed purely as a rendering technique for solid indicator stripes, slider fills and missing-data hatching, never for colour fades.
+- Lines (rules, borders, outlines) are 1px by default. Two functional exceptions: a `2px solid ink` outline marks **the chosen option in a group** (segmented controls, radio cards, option pickers), and a `4px` left stripe marks warnings. Icons use 1.5px strokes.
 
 ## Elevation
 
-Four levels. Each level is a fixed set of surface, outline and shadow: never mix parts of two levels. Levels 0 and 1 are the page itself and stay flat; a shadow appears only when one thing truly lies over another. See the Panel (level 1) and Window (levels 2 and 3) previews.
+Five levels. Each level is a fixed set of surface, outline and shadow: never mix parts of two levels. Levels 0 and 1 are the page itself and stay flat; a shadow appears only when one thing truly lies over another. See the Panel (level 1) and Window (levels 2 and 3) previews.
 
 | Level | Name | Surface | Outline | Shadow | Use for |
 | --- | --- | --- | --- | --- | --- |
@@ -115,6 +116,7 @@ Four levels. Each level is a fixed set of surface, outline and shadow: never mix
 | 1 | Panel | `canvas-soft` | none | none | Quotes, asides, code blocks, inline code: in the flow of the text. |
 | 2 | Raised | `surface-raised` | 1px `hairline` | `elevation-2` | Something floating at rest: a window not in front, a menu, a popover, a sticky bar once content scrolls under it. |
 | 3 | Front | `surface-raised` | 1px `border` | `elevation-3` | The one active window or surface the visitor is working in. |
+| 4 | Modal | `surface-raised` | 1px `border` | `elevation-3` | A confirmation dialog above a `backdrop` dimming veil, only for hazards or actions that must be confirmed. |
 
 Rules:
 - **Tone first.** Lift with tone (`canvas` → `canvas-soft`) and space before you reach for a shadow. A page that overlaps nothing (a blog, a docs page) uses only levels 0 and 1.
@@ -122,40 +124,55 @@ Rules:
 - **One thing in front.** Only one surface carries level 3 at a time; when another comes forward, the old one drops to level 2.
 - **The front is shown in more than shadow.** Moving to level 3 also switches the outline from `hairline` to `border` and the title from `ink-muted` to `ink`, so the change reads without the shadow.
 - **Two shadows only.** `elevation-2` and `elevation-3` are the whole scale. Pure black in dark, because a tinted shadow does not show on coffee; Coffee Ink at lower strength in light. Add no third shadow and no coloured or orange glow.
-- **No modal level yet.** Add one (with a dimming veil behind it) when a real modal ships, not before.
+- **Modals are rare.** Reserve level 4 (with `backdrop`) for confirmations and hazard dialogs that block progress until acknowledged; never use it for prompts or promotions.
+- **Flat map and canvas controls.** Controls floating over a map or canvas may stay flat (`canvas`, 1px `border`, no shadow) when paired beside flat layer toggle buttons.
 - **No elevation in motion.** A surface changes level at once; only its open and close move (see Motion).
-- **High contrast outlines everything.** In `hc-light` and `hc-dark`, level 1 panels get a 1px `hairline` outline too; the shadows stay but never carry the meaning alone.
+- **High contrast outlines everything.** In `hc-light` and `hc-dark`, level 1 panels and warning boxes get a 1px outline too; the shadows stay but never carry the meaning alone.
 
 ## States
 
-- **Focus:** one ring everywhere: 2px solid `accent`, 3px outside the element, following the element's own corners (`radius-sm` around text). It lands on the ground around the element, so it shows on an orange fill too. Only where it cannot sit outside (a ring drawn inside a tight control) use `ink`.
-- **Links in text:** `link`, underlined 1px with an offset of 0.18em; the underline thickens to 2px on hover. See the Link preview.
+- **Focus:** one ring everywhere: 2px solid `accent`, 3px outside the element, following the element's own corners (`radius-sm` around text). It lands on the ground around the element, so it shows on an orange fill too. Switch the ring to `ink` where `accent` lacks contrast on the background (such as on warning tints or inside an orange fill); keep `accent` for inset rings on `canvas`/`canvas-soft`, especially on controls that already carry a `2px ink` border (such as segmented controls).
+- **Links in text:** `link`, underlined 1px with an offset of 0.18em; the underline thickens to 2px on hover. See the Link preview. Links inside tinted warnings inherit `ink` so they keep AA/AAA contrast.
 - **Titles in lists and previous/next links:** `ink`, no underline at rest; a 2px `accent` underline appears on hover.
 - **Primary button:** `accent` fill, `on-accent` text; on hover the fill turns `ink` and the text `canvas`. See the Button preview.
 - **Current item:** an `accent` fill with `on-accent` text (the current page in a sidebar, the front window's icon).
 - **Hover only on hover devices:** wrap hover styles in `@media (hover: hover) and (pointer: fine)`.
-- **Caret and native controls:** `caret-color` and `accent-color` are `accent`.
+- **Caret and native controls:** `caret-color` and `accent-color` are `accent` (form checkboxes and radios may use `ink` at `1.5rem` so orange stays reserved for the primary action).
 
 ## Motion
 
 Motion is short and rare.
 
-- **Curves:** `cubic-bezier(0.23, 1, 0.32, 1)` (ease-out) for anything that appears or responds; `cubic-bezier(0.77, 0, 0.175, 1)` (ease-in-out) only for something moving across the screen, such as an image carried from one page to the next (250ms).
+- **Curves:** `cubic-bezier(0.23, 1, 0.32, 1)` (`--ease-out`) for anything that appears or responds; `cubic-bezier(0.77, 0, 0.175, 1)` (ease-in-out) only for something moving across the screen, such as an image carried from one page to the next (250ms).
 - **Press:** buttons and icons scale to 0.97 on `:active` (small icon buttons to 0.95) in 140ms ease-out.
 - **Colour change:** 160ms `ease` (button fill, underline colour). Transition `text-decoration-color`, not `color`, so links do not lag behind a theme switch.
-- **Open and close:** opening fades in and scales from 0.96 to 1 in 180ms ease-out; something opened from an icon grows from that icon. Closing fades out and scales to 0.97 in 120ms. Opening is always a little slower than closing (a disclosure: 220ms open, 150ms close).
-- **Keyboard is instant.** Anything started from the keyboard (Enter, Escape, a typed command) happens at once, with no transition. Maximise and restore are instant too.
-- **One staged sequence at most.** An intro may play once per session, skippable by any click or key, built in CSS so it ends even if the script fails, and gone within about three seconds. Its rhythm is uneven on purpose (two quick steps, then one that hangs), its cursor blinks in steps, and it fades out in four steps over 240ms. Add no second intro, no scroll animations and no looping animation.
-- **Navigation, search and sidebars stay instant;** they are used too often to animate.
-- **Reduced motion:** under `prefers-reduced-motion: reduce` drop the intro, scaling, press transitions and smooth scrolling; keep plain fades.
+- **Open and close:** opening fades in and scales from 0.96–0.98 to 1 in 160–200ms ease-out; something opened from an icon grows from that icon. Windows close over 120ms (`1 → 0.97`); in interactive apps, popovers and confirmation dialogs may close immediately (`0ms`) so they never block the next tap.
+- **App view transitions:** screens in an interactive app may enter with a short directional slide (`12px` from the side they live on, `180ms` ease-out, fade-only under reduced motion) while moving focus to the new screen at once so keyboard use is never delayed. Cards, disclosures and chart containers stay still.
+- **Keyboard is instant on reading sites.** Window open/close, maximise and restore started from the keyboard happen at once. Reading-site navigation, search and sidebars stay instant; they are used too often to animate.
+- **One staged sequence at most.** An intro may play once per session, skippable by any click or key, built in CSS so it ends even if the script fails, and gone within about three seconds. Its rhythm is uneven on purpose (two quick steps, then one that hangs), its cursor blinks in steps, and it fades out in four steps over 240ms. Add no second intro and no scroll animations.
+- **Loading feedback:** subtle looping motion (pulsing placeholders, a spinning refresh icon) is permitted **only** while an active request is in flight, and stops under `prefers-reduced-motion: reduce`.
+- **Reduced motion:** under `prefers-reduced-motion: reduce` drop the intro, scaling, slides, press transitions, looping loaders and smooth scrolling; keep plain fades.
 
 ## Charts
 
 Charts keep the one-accent rule with one exception: blue, for a comparison. Blue and orange stay apart for every common kind of colour blindness, in all four themes.
 
 - **Colours:** `accent` for the series that matters, `chart-blue` for the one it is compared with, `border` for everything else; a single series is `ink`.
+- **Sequential scales:** for intensity scales (such as rain or heatmaps), step monotonically along `chart-blue` with numbers beside the legend. On dark surfaces, higher intensity is lighter so heavy values never look empty.
 - **Text** (labels, numbers, legend) is `ink` or `ink-muted` in the `label` style, never the series colour.
 - **Never** the charting library's default palette, a second orange, gradients or 3D.
+
+## Interactive applications
+
+Reading sites stay with the five core components (`Wordmark`, `Link`, `Button`, `Panel`, `Window`). Interactive apps add these patterns from the same tokens, keeping `--control-height` at `2.75rem` by default or `3rem` (48px) when large touch targets are required (e.g. outdoor or glove use):
+
+- **Warnings (`danger` and `caution`):** never by colour alone. Always pair a distinct icon (filled octagon for `danger`, triangle for `caution`), a bold title, a tinted fill (`danger` / `caution`) and a `4px` left stripe (`danger-line` / `caution-line`), so warnings never look like something to tap. Links inside warnings inherit `ink`; high-contrast themes add a `1px` perimeter outline in the line colour; `forced-colors: active` falls back to `border-left: 4px solid`. Nothing else uses these colours.
+- **Secondary button and toggle:** `canvas` ground, `ink` text, `1px border` edge, `meta` text — keeping orange for the one primary button. An active toggle (`aria-pressed="true"`) inverts to `ink` fill with `canvas` text.
+- **Quiet action:** a low-emphasis button styled like a link (`link` colour, underlined, no border or fill) at full `--control-height`.
+- **Segmented control:** a 2- or 3-way radio group on `canvas-soft` with an inset `1px border` and a sliding `2px solid ink` outline on `canvas` around the chosen option (*same job, same look*).
+- **Disclosures:** a boxed disclosure (`1px border`, rotating chevron on the right) for groups of settings; an inline disclosure (`+`/`−` prefix, no box) for expandable text or tables.
+- **Confirmation dialog:** native `<dialog>` at elevation 4 (`surface-raised`, `1px border`, `elevation-3`, `backdrop` veil), reserved for hazards or actions that must be confirmed. Focus moves to the heading on open.
+- **Loading placeholder:** a `hairline`-filled block matching the size of incoming content, fading in via `@starting-style` so fast responses never flash.
 
 ## New sites, presentations and documents
 
@@ -201,7 +218,9 @@ Everything above applies; these are the choices each kind of work adds.
 
 - **One mark per site, one construction:** the site's initial as an uppercase letter in cream (#fffefb), centred on an orange (#ff4f00) square with corners at 7/32 of its side. On the 32-unit grid every letter has a cap height of 15 units (from 9 to 24) and strokes 4 units wide, so F, A and T sit as one family. The marks are for favicons, app icons and badges; the wordmark names the site everywhere else. Cream on orange is 3.3:1: fine for a logo, which contrast rules exempt, never a pattern for text. A new site gets its initial drawn on the same grid. See Logos.
 - **The wordmark is type, not an image:** the name in uppercase, Bricolage 700 in `ink`, followed by a full stop in `accent`. Your own wordmark, used where no single site speaks (a talk, a CV, a document of your own), is TORRES.; TORRES OS. is torres.swiss's.
-- **Icons** are drawn, not taken from an icon font: a 40px grid, 1.5px strokes with round joins, `ink` lines on a `canvas-soft` fill. The Icons set holds a document, a folder and a terminal, each for light and dark grounds; draw new ones the same way. No emoji.
+- **Icons** are drawn, not taken from an icon font. No emoji. Two sizes:
+  - **Illustrative icons** (desktop, lists): a 40px grid, 1.5px strokes with round joins, `ink` lines on a `canvas-soft` fill. The Icons set holds a document, a folder and a terminal, each for light and dark grounds; draw new ones the same way.
+  - **Small UI icons** (controls, menus, indicators): a 16px or 24px viewBox, 1.5px strokes with round joins, `currentColor`, no fill. Increasing stroke to 2.5px is permitted to distinguish an active/pressed icon button without relying on colour alone.
 
 ## Terminal
 

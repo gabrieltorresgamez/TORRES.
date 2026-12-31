@@ -12,8 +12,13 @@
   --border: #8a877b; /* The edge of anything a visitor operates (a select, an input), scrollbar thumbs, axis lines and the outline of the front surface. At least 3:1 on `canvas` and `canvas-soft` in every theme. */
   --selection: #ffe3d5; /* Text selection background. Selected text, links included, is set in `ink`. */
   --chart-blue: #2f4f86; /* Charts only: the one series compared with the `accent` series. Denim in light and high contrast light, sky blue in dark and high contrast dark. Blue and orange stay apart for every common kind of colour blindness; at least 7:1 on `canvas`, `canvas-soft` and `surface-raised` in every theme. Never for text, fills or anything outside a chart. */
+  --danger: #fbdedb; /* Background of a danger warning. Paired with `danger-line` and a filled octagon icon; never for anything else. Text and links stay in `ink`. */
+  --danger-line: #b3261e; /* Left stripe, icon and high-contrast outline of a danger warning. */
+  --caution: #fbeec4; /* Background of a caution warning. Paired with `caution-line` and a triangle icon; never for anything else. Text and links stay in `ink`. */
+  --caution-line: #8a6a00; /* Left stripe, icon and high-contrast outline of a caution warning. */
+  --backdrop: rgb(32 21 21 / 0.6); /* Dimming veil behind a modal dialog (elevation 4). */
   --elevation-2: 0 8px 20px -12px rgb(32 21 21 / 0.35); /* Raised, at rest: a window not in front, a menu, a popover. With a 1px `hairline` outline on `surface-raised`. */
-  --elevation-3: 0 22px 44px -14px rgb(32 21 21 / 0.4); /* Front: the one active window or surface. With a 1px `border` outline on `surface-raised`. */
+  --elevation-3: 0 22px 44px -14px rgb(32 21 21 / 0.4); /* Front: the one active window or surface, and modal dialogs. With a 1px `border` outline on `surface-raised`. */
 }
 [data-theme="dark"] {
   --accent: #ff4f00;
@@ -28,6 +33,11 @@
   --border: #807d72;
   --selection: #7c2d12;
   --chart-blue: #7db5e3;
+  --danger: #4d1f1f;
+  --danger-line: #f2857b;
+  --caution: #3b2f12;
+  --caution-line: #d9b44a;
+  --backdrop: rgb(0 0 0 / 0.7);
   --elevation-2: 0 8px 20px -12px rgb(0 0 0 / 0.6);
   --elevation-3: 0 22px 44px -14px rgb(0 0 0 / 0.8);
 }
@@ -44,6 +54,11 @@
   --border: #605d52;
   --selection: #ffe3d5;
   --chart-blue: #2f4f86;
+  --danger: #fbdedb;
+  --danger-line: #7f1610;
+  --caution: #fbeec4;
+  --caution-line: #574200;
+  --backdrop: rgb(32 21 21 / 0.6);
   --elevation-2: 0 8px 20px -12px rgb(32 21 21 / 0.35);
   --elevation-3: 0 22px 44px -14px rgb(32 21 21 / 0.4);
 }
@@ -60,10 +75,16 @@
   --border: #a8a397;
   --selection: #7c2d12;
   --chart-blue: #7db5e3;
+  --danger: #3d1414;
+  --danger-line: #ffaaa2;
+  --caution: #2c220a;
+  --caution-line: #f0cc62;
+  --backdrop: rgb(0 0 0 / 0.7);
   --elevation-2: 0 8px 20px -12px rgb(0 0 0 / 0.6);
   --elevation-3: 0 22px 44px -14px rgb(0 0 0 / 0.8);
 }
 :root {
+  --space-1: 0.25rem; /* Micro-gaps in compact app controls: between a label and its chevron, menu outer padding, or tight key-value rows. */
   --space-2: 0.5rem; /* Tight gaps: between an icon and its label, between a caption and its image. */
   --space-3: 0.75rem; /* Small gaps inside a component: between a heading and its meta line, between nav items on a phone, the padding of the white plate behind an imported diagram. */
   --space-4: 1rem; /* Padding of a code block (with `space-5` at the sides) and of a masthead row. */
@@ -77,8 +98,10 @@
   --panel-x: 1.4rem; /* Side padding of a quote or aside panel. */
   --code-inline-y: 0.1em; /* Top and bottom padding of inline code; in em so it follows the text size. */
   --code-inline-x: 0.3em; /* Side padding of inline code. */
-  --radius: 12px; /* Images, covers, panels, code blocks, windows, the primary button. */
-  --radius-sm: 6px; /* Controls, inline code, sidebar links, small icons and the focus ring. Nothing is fully round. */
+  --radius: 12px; /* Images, covers, panels, code blocks, windows, the primary button, and controls in interactive apps. */
+  --radius-sm: 6px; /* Reading-site controls, inline code, tags, sidebar links, small icons and the focus ring around text. */
+  --control-height: 2.75rem; /* Default control height on reading sites; touch-first or outdoor apps may override to 3rem (48px). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* Standard easing for anything that appears or responds. */
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
