@@ -37,6 +37,10 @@ TORRES./
 ├── LICENSE                            # MIT License (code, tokens, documentation)
 ├── NOTICE                             # Mark reservations and SIL OFL 1.1 font attributions
 ├── .github/readme/                    # Light/dark README cover & specimen renders (plus HTML sources)
+├── skills/
+│   └── design-world/                  # Standalone skill for designing non-AI visual worlds on demand
+│       ├── SKILL.md                   # 6-phase workflow & WCAG/CVD thresholds
+│       └── references/                # Anti-AI playbook, provenance archetypes & SIL OFL font bank
 └── systems/
     ├── alpine-survey/                 # dryline.ch
     │   ├── DESIGN.md                  # Self-contained agent spec (lintable)
@@ -82,6 +86,8 @@ Validate every `DESIGN.md` in the collection:
 ```bash
 for f in systems/*/DESIGN.md; do npx @google/design.md lint "$f"; done
 ```
+
+To invent a fresh, non-AI-looking visual world on demand for any new project, point your agent at [`skills/design-world/SKILL.md`](skills/design-world/SKILL.md).
 
 ## License
 
