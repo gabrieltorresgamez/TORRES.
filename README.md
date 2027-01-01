@@ -14,6 +14,7 @@ Rather than forcing an outdoor route planner, a bilingual editorial archive, a p
 | System | Live site(s) | Palette (Light / Dark / Accent) | Typography | Character |
 | --- | --- | --- | --- | --- |
 | [**Alpine Survey**](systems/alpine-survey/DESIGN.md) | [dryline.ch](https://dryline.ch) | Mineral chalk `#f5f6f2` / Alpine slate `#101519` / Survey Cobalt `#1545c2` (`#6ea2ff` dark) | Schibsted Grotesk + IBM Plex Mono (data only) | Swisstopo × Zürich civic cartography; sharp `2px` corners, flat outdoor-legible UI, high danger-vs-accent separation |
+| [**Helvetia Rail**](systems/helvetia-rail/DESIGN.md) | Alternative for [dryline.ch](https://dryline.ch) & Swiss transit tools | Enamel white `#f7f8f8` / Station carbon `#111417` / SBB Signal Red `#c81622` (`#ff6670` dark) | Archivo + Chivo Mono (data only) | SBB CFF FFS wayfinding × Müller-Brockmann; strict `0px` geometry, InterRegio Blue rain/data series (`#1b4b9c` / `#7ab2ff`) |
 | [**Mediterranean Monograph**](systems/mediterranean-monograph/DESIGN.md) | [fuet.ch](https://fuet.ch), [arc.fuet.ch](https://arc.fuet.ch) | Unbleached linen `#f4f1eb` / Prussian Midnight `#0e1622` / Rioja Oxblood `#8f1d38` (`#ee6b86` dark) | Source Serif 4 + Source Sans 3 + Source Code Pro | Zürich × Barcelona architectural print; double hairline rules, asymmetric marginalia, italic `ed.` / `№` wordmarks |
 | [**Lab Instrument**](systems/lab-instrument/DESIGN.md) | [torres.swiss](https://torres.swiss) | Anodized putty `#ecefe9` + white plate `#f8faf6` / Gunmetal pine `#0f1513` / Signal Viridian `#0b6e55` (`#2fd1a3` dark) | B612 + B612 Mono | Post-Brauncore technical workstation; `4px` machined corners, desktop coordinate grid, hatched active window chrome |
 | [**Diorama**](systems/diorama/DESIGN.md) | [sofa.fuet.ch](https://sofa.fuet.ch) | Sunlit buttercream `#fff8e7` / Evening lantern `#1d1e27` / Brick-roof red `#b64236` (`#ef7467` dark) | Pixelify Sans + Rubik | Cozy isometric game HUD; `2px` ink outlines, Habbo window title bars, physical `3px` block press, recessed hotbar tray |
@@ -48,6 +49,12 @@ TORRES./
     │   ├── fonts/                     # Self-hosted woff2 (latin + latin-ext)
     │   ├── licenses/                  # SIL OFL 1.1 license texts
     │   └── assets/                    # SVG marks
+    ├── helvetia-rail/                 # SBB-inspired Swiss red/blue alternative (dryline.ch)
+    │   ├── DESIGN.md
+    │   ├── tokens.css
+    │   ├── fonts/
+    │   ├── licenses/
+    │   └── assets/
     ├── mediterranean-monograph/       # fuet.ch & arc.fuet.ch
     │   ├── DESIGN.md
     │   ├── tokens.css

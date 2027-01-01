@@ -1,0 +1,192 @@
+/* TORRES. — Helvetia Rail
+   Swiss Federal Railway (SBB CFF FFS) signage and Müller-Brockmann typography.
+   Load foundation/foundation.css before this file. */
+
+:root, [data-theme="light"] {
+  --accent: #c81622;
+  --on-accent: #ffffff;
+  --link: #b8101c;
+  --ink: #111417;
+  --ink-muted: #525a62;
+  --canvas: #f7f8f8;
+  --canvas-soft: #e9ecef;
+  --surface-raised: #ffffff;
+  --hairline: #cfd6dc;
+  --border: #68737d;
+  --selection: #fad4d7;
+  --chart-2: #1b4b9c;
+  --danger: #fce5e6;
+  --danger-line: #9e0e18;
+  --caution: #f6ecd0;
+  --caution-line: #785800;
+  --backdrop: rgb(17 20 23 / 0.58);
+  --elevation-2: 0 8px 20px -12px rgb(17 20 23 / 0.28);
+  --elevation-3: 0 22px 42px -14px rgb(17 20 23 / 0.38);
+}
+
+[data-theme="dark"] {
+  --accent: #ff6670;
+  --on-accent: #14080a;
+  --link: #ff7a82;
+  --ink: #f5f7f8;
+  --ink-muted: #9fa8b2;
+  --canvas: #111417;
+  --canvas-soft: #1a1f24;
+  --surface-raised: var(--canvas-soft);
+  --hairline: #2a323b;
+  --border: #687584;
+  --selection: #57181f;
+  --chart-2: #7ab2ff;
+  --danger: #3e1519;
+  --danger-line: #ff858d;
+  --caution: #33290e;
+  --caution-line: #e6c052;
+  --backdrop: rgb(0 0 0 / 0.72);
+  --elevation-2: 0 8px 20px -12px rgb(0 0 0 / 0.65);
+  --elevation-3: 0 22px 42px -14px rgb(0 0 0 / 0.85);
+}
+
+[data-theme="hc-light"] {
+  --accent: #9e0b16;
+  --on-accent: #ffffff;
+  --link: #9e0b16;
+  --ink: #090b0d;
+  --ink-muted: #3a4148;
+  --canvas: #ffffff;
+  --canvas-soft: #edf0f2;
+  --surface-raised: var(--canvas);
+  --hairline: #68737d;
+  --border: #3a4148;
+  --selection: #fad4d7;
+  --chart-2: #10367a;
+  --danger: #fce5e6;
+  --danger-line: #820812;
+  --caution: #f6ecd0;
+  --caution-line: #543c00;
+  --backdrop: rgb(9 11 13 / 0.65);
+  --elevation-2: 0 8px 20px -12px rgb(9 11 13 / 0.35);
+  --elevation-3: 0 22px 42px -14px rgb(9 11 13 / 0.45);
+}
+
+[data-theme="hc-dark"] {
+  --accent: #ff99a0;
+  --on-accent: #090b0d;
+  --link: #ff99a0;
+  --ink: #ffffff;
+  --ink-muted: #ccd3da;
+  --canvas: #090b0d;
+  --canvas-soft: #12161a;
+  --surface-raised: var(--canvas-soft);
+  --hairline: #7b8794;
+  --border: #aab5c0;
+  --selection: #631821;
+  --chart-2: #9cc6ff;
+  --danger: #381014;
+  --danger-line: #ffadb3;
+  --caution: #2b2209;
+  --caution-line: #f2cf68;
+  --backdrop: rgb(0 0 0 / 0.78);
+  --elevation-2: 0 8px 20px -12px rgb(0 0 0 / 0.7);
+  --elevation-3: 0 22px 42px -14px rgb(0 0 0 / 0.9);
+}
+
+:root {
+  /* Terminal tokens (always dark, WCAG AAA) */
+  --terminal-ground: #0e1114;
+  --terminal-bar: #161b20;
+  --terminal-rule: #2a323b;
+  --terminal-amber: #f0be67;
+  --terminal-green: #7fd4a8;
+  --terminal-blue: #7fb2ff;
+
+  /* Strict Swiss railway 0px geometry */
+  --radius: 0px;
+  --radius-sm: 0px;
+
+  /* Typography voices */
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-mono: 'Chivo Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* Self-hosted SIL OFL 1.1 fonts (latin + latin-ext) */
+@font-face {
+  font-family: 'Archivo Variable';
+  src: url('fonts/archivo-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+19D, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+272, U+2B9-2BA, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;
+}
+@font-face {
+  font-family: 'Archivo Variable';
+  src: url('fonts/archivo-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2010-2011, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+@font-face {
+  font-family: 'Archivo Variable';
+  src: url('fonts/archivo-latin-ext-wght-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+19D, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+272, U+2B9-2BA, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;
+}
+@font-face {
+  font-family: 'Archivo Variable';
+  src: url('fonts/archivo-latin-wght-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2010-2011, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+@font-face {
+  font-family: 'Chivo Mono';
+  src: url('fonts/chivo-mono-latin-ext-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+191-192, U+197, U+19D, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC, U+1E4-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+244, U+259, U+268, U+26A, U+272, U+289, U+2B9-2BA, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;
+}
+@font-face {
+  font-family: 'Chivo Mono';
+  src: url('fonts/chivo-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2010-2011, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215, U+FEFF;
+}
+@font-face {
+  font-family: 'Chivo Mono';
+  src: url('fonts/chivo-mono-latin-ext-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+191-192, U+197, U+19D, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC, U+1E4-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+244, U+259, U+268, U+26A, U+272, U+289, U+2B9-2BA, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;
+}
+@font-face {
+  font-family: 'Chivo Mono';
+  src: url('fonts/chivo-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2010-2011, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215, U+FEFF;
+}
+@font-face {
+  font-family: 'Chivo Mono';
+  src: url('fonts/chivo-mono-latin-ext-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+191-192, U+197, U+19D, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC, U+1E4-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+244, U+259, U+268, U+26A, U+272, U+289, U+2B9-2BA, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;
+}
+@font-face {
+  font-family: 'Chivo Mono';
+  src: url('fonts/chivo-mono-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2010-2011, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215, U+FEFF;
+}
