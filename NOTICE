@@ -21,6 +21,16 @@ Fonts (all licensed under the SIL Open Font License, Version 1.1)
   Copyright 2017 IBM Corp. with Reserved Font Name "Plex".
   See systems/alpine-survey/licenses/IBM-Plex-Mono-OFL.txt.
 
+  Archivo, in systems/helvetia-rail/fonts/, is
+  Copyright 2020 The Archivo Project Authors
+  (https://github.com/Omnibus-Type/Archivo).
+  See systems/helvetia-rail/licenses/Archivo-OFL.txt.
+
+  Chivo Mono, in systems/helvetia-rail/fonts/, is
+  Copyright 2019 The Chivo Project Authors
+  (https://github.com/Omnibus-Type/Chivo).
+  See systems/helvetia-rail/licenses/Chivo-Mono-OFL.txt.
+
   Source Serif 4, in systems/mediterranean-monograph/fonts/, is
   Copyright 2014 The Source Serif 4 Project Authors
   (https://github.com/adobe-fonts/source-serif).

@@ -2,8 +2,8 @@
 version: "1.0"
 name: TORRES. — Alpine Survey
 description: >-
-  Swisstopo and Zürich civic cartography for dryline.ch and outdoor/data tools.
-  Cool mineral chalk and alpine slate neutrals, one Survey Cobalt accent,
+  Swisstopo and Zürich civic cartography for Swiss outdoor and data-driven
+  tools. Cool mineral chalk and alpine slate neutrals, one Survey Cobalt accent,
   Schibsted Grotesk across headings and UI, IBM Plex Mono strictly for
   measurements and data, sharp 2px geometry, flat outdoor-legible surfaces.
 
@@ -240,7 +240,7 @@ components:
 
 ## Overview
 
-Alpine Survey is the Swiss cartographic and civic utility system in the `TORRES.` collection, built for **`dryline.ch`** and outdoor/data-driven tools. It inherits every accessibility, motion, spacing, and theme-switching invariant from [`FOUNDATION.md`](../../FOUNDATION.md).
+Alpine Survey is the Swiss cartographic and civic utility system in the `TORRES.` collection, built for outdoor and data-driven tools (sitting alongside **Helvetia Rail**). It inherits every accessibility, motion, spacing, and theme-switching invariant from [`FOUNDATION.md`](../../FOUNDATION.md).
 
 - **Cultural provenance:** Swiss Federal topographic maps (swisstopo), SBB wayfinding manuals, and Zürich rationalist graphic design.
 - **Outdoor daylight first:** Cool mineral chalk ground, razor-sharp `2px` architectural geometry, and deep Survey Cobalt (`#1545c2`) that stays unmistakably separated from red hazard warnings (`#b52026`) even in bright sun on a phone screen.
