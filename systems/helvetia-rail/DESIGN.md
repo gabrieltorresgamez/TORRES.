@@ -3,10 +3,10 @@ version: "1.0"
 name: TORRES. — Helvetia Rail
 description: >-
   Swiss Federal Railway (SBB CFF FFS) wayfinding and Josef Müller-Brockmann
-  rationalist typography for transit, routing, and civic utility apps. Cool
-  enamel white and station carbon neutrals, SBB Signal Red accent paired with
-  InterRegio Blue secondary data series, Archivo across headings and UI, Chivo
-  Mono strictly for timetables and measurements, strict 0px geometry.
+  rationalist typography for dryline.ch and Swiss transit/routing tools. Cool
+  enamel white and station carbon neutrals, SBB Signal Crimson accent paired
+  with InterRegio Blue secondary data series, Archivo across headings and UI,
+  Chivo Mono strictly for timetables and measurements, strict 0px geometry.
 
 colors:
   # Base values are the `light` theme. Every role also has `-dark`, `-hc-light`
@@ -241,7 +241,7 @@ components:
 
 ## Overview
 
-Helvetia Rail is the Swiss transit and timetable system in the `TORRES.` collection, sitting alongside **Alpine Survey** for routing, mapping, and civic utility tools (such as testing an alternative Swiss-red visual direction on **`dryline.ch`**). It inherits every accessibility, motion, spacing, and theme-switching invariant from [`FOUNDATION.md`](../../FOUNDATION.md).
+Helvetia Rail is the Swiss transit and timetable system in the `TORRES.` collection, built for **`dryline.ch`** and Swiss routing/civic utility tools (sitting alongside **Alpine Survey**). It inherits every accessibility, motion, spacing, and theme-switching invariant from [`FOUNDATION.md`](../../FOUNDATION.md).
 
 - **Cultural provenance:** Swiss Federal Railway (SBB CFF FFS) platform signage, Josef Müller-Brockmann's International Typographic Style, and Hans Hilfiker's station clock discipline.
 - **Signal Red × InterRegio Blue data pairing:** Active routes, elevation lines, and primary actions use SBB Signal Crimson (`#a60d18` light / `#ff736e` dark), tuned to stay legible over swisstopo lakes, forests, dark roads, and rain radar overlays (`> 4.5:1` light surfaces, `> 4.0:1` dark roads, `> 3.0:1` over radar). This frees InterRegio Blue (`#1b4b9c` light / `#7ab2ff` dark) as `--chart-2` so rain bars and precipitation radar read naturally as water while keeping strong color-vision separation (`ΔE ≥ 60.4` in brand themes, `≥ 42.0` in HC).

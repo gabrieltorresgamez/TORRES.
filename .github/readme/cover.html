@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>TORRES. Cover Banner</title>
 <style>
+  @font-face { font-family: 'Archivo'; src: url('../../systems/helvetia-rail/fonts/archivo-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Chivo Mono'; src: url('../../systems/helvetia-rail/fonts/chivo-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
   @font-face { font-family: 'Schibsted Grotesk'; src: url('../../systems/alpine-survey/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; }
   @font-face { font-family: 'IBM Plex Mono'; src: url('../../systems/alpine-survey/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
   @font-face { font-family: 'Source Serif 4'; src: url('../../systems/mediterranean-monograph/fonts/source-serif-4-latin-wght-normal.woff2') format('woff2'); font-weight: 200 900; font-style: normal; }
@@ -105,28 +107,21 @@
     flex: 1;
   }
 
-  /* 1. ALPINE SURVEY */
-  .t-alpine {
-    background: #f5f6f2; color: #13181c;
-    border: 1px solid #6f7c85; border-radius: 2px;
-    background-image:
-      linear-gradient(to right, rgba(198,205,209,0.42) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(198,205,209,0.42) 1px, transparent 1px);
-    background-size: 28px 28px;
-    font-family: 'Schibsted Grotesk', sans-serif;
+  /* 1. HELVETIA RAIL */
+  .t-rail {
+    background: #f7f8f8; color: #111417;
+    border: 1px solid #68737d; border-top: 4px solid #a60d18; border-radius: 0;
+    font-family: 'Archivo', sans-serif;
   }
-  [data-theme="dark"] .t-alpine {
-    background-color: #101519; color: #f0f3f0; border-color: #6c7d8a;
-    background-image:
-      linear-gradient(to right, rgba(42,54,64,0.65) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(42,54,64,0.65) 1px, transparent 1px);
+  [data-theme="dark"] .t-rail {
+    background-color: #111417; color: #f5f7f8; border-color: #687584; border-top-color: #ff736e;
   }
-  .t-alpine .accent { color: #1545c2; }
-  [data-theme="dark"] .t-alpine .accent { color: #6ea2ff; }
-  .t-alpine .muted { color: #525d66; }
-  [data-theme="dark"] .t-alpine .muted { color: #9eabb5; }
-  .t-alpine .tile-name { font: 700 28px/1.02 'Schibsted Grotesk', sans-serif; letter-spacing: -0.025em; }
-  .t-alpine .sw { border-radius: 1px; border: 1px solid rgba(128,128,128,0.28); }
+  .t-rail .accent { color: #a60d18; }
+  [data-theme="dark"] .t-rail .accent { color: #ff736e; }
+  .t-rail .muted { color: #525a62; }
+  [data-theme="dark"] .t-rail .muted { color: #9fa8b2; }
+  .t-rail .tile-name { font: 700 28px/1.02 'Archivo', sans-serif; letter-spacing: -0.025em; }
+  .t-rail .sw { border-radius: 0; border: 1px solid rgba(128,128,128,0.28); }
 
   /* 2. MEDITERRANEAN MONOGRAPH */
   .t-mono {
@@ -229,24 +224,24 @@
   </header>
 
   <main class="quad">
-    <!-- 01 ALPINE SURVEY -->
-    <section class="tile t-alpine">
+    <!-- 01 HELVETIA RAIL -->
+    <section class="tile t-rail">
       <div class="tile-kicker">
         <span style="display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px">
-          <svg width="20" height="20" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="2" fill="currentColor"/><path d="M7 8h9c5 0 9 3.4 9 8s-4 8-9 8H7z" fill="none" stroke="var(--c-inv,#f5f6f2)" stroke-width="3.5"/><rect x="22" y="21" width="5" height="5" fill="#1545c2" class="js-a1"/></svg>
+          <svg width="20" height="20" viewBox="0 0 32 32"><rect x="0" y="0" width="32" height="32" fill="currentColor"/><rect x="0" y="0" width="32" height="3" fill="#a60d18" class="js-a1"/><path d="M7 9h9c5 0 9 3.4 9 8s-4 8-9 8H7z" fill="none" stroke="var(--c-inv,#f7f8f8)" stroke-width="3.5"/><rect x="22" y="22" width="5" height="5" fill="#a60d18" class="js-a1"/></svg>
           DRYLINE <span class="accent">/</span> CH
         </span>
-        <span class="muted" style="font-family:'IBM Plex Mono',monospace">+ 47°22'N</span>
+        <span class="muted" style="font-family:'Chivo Mono',monospace">SBB · 0px</span>
       </div>
       <div>
-        <h2 class="tile-name">Alpine<br>Survey</h2>
-        <p class="tile-desc muted">Swisstopo cobalt, sharp 2px geometry, Schibsted Grotesk.</p>
+        <h2 class="tile-name">Helvetia<br>Rail</h2>
+        <p class="tile-desc muted">SBB Signal Crimson, InterRegio Blue, strict 0px Archivo.</p>
         <div class="sw-strip">
-          <span class="sw" style="background:#f5f6f2"></span>
-          <span class="sw" style="background:#101519"></span>
-          <span class="sw" style="background:#1545c2"></span>
-          <span class="sw" style="background:#6ea2ff"></span>
-          <span class="sw" style="background:#9c5c00"></span>
+          <span class="sw" style="background:#f7f8f8"></span>
+          <span class="sw" style="background:#111417"></span>
+          <span class="sw" style="background:#a60d18"></span>
+          <span class="sw" style="background:#ff736e"></span>
+          <span class="sw" style="background:#1b4b9c"></span>
         </div>
       </div>
     </section>
@@ -326,8 +321,8 @@
 const params = new URLSearchParams(location.search);
 if (params.get('theme') === 'dark') {
   document.documentElement.dataset.theme = 'dark';
-  document.documentElement.style.setProperty('--c-inv', '#101519');
-  document.querySelectorAll('.js-a1').forEach(el => el.setAttribute('fill', '#6ea2ff'));
+  document.documentElement.style.setProperty('--c-inv', '#111417');
+  document.querySelectorAll('.js-a1').forEach(el => el.setAttribute('fill', '#ff736e'));
 }
 </script>
 </body>
