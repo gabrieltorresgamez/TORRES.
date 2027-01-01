@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TORRES. Cover Banner</title>
+<style>
+  @font-face { font-family: 'Schibsted Grotesk'; src: url('../../systems/alpine-survey/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; }
+  @font-face { font-family: 'IBM Plex Mono'; src: url('../../systems/alpine-survey/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: 'Source Serif 4'; src: url('../../systems/mediterranean-monograph/fonts/source-serif-4-latin-wght-normal.woff2') format('woff2'); font-weight: 200 900; font-style: normal; }
+  @font-face { font-family: 'Source Serif 4'; src: url('../../systems/mediterranean-monograph/fonts/source-serif-4-latin-wght-italic.woff2') format('woff2'); font-weight: 200 900; font-style: italic; }
+  @font-face { font-family: 'Source Sans 3'; src: url('../../systems/mediterranean-monograph/fonts/source-sans-3-latin-wght-normal.woff2') format('woff2'); font-weight: 200 900; }
+  @font-face { font-family: 'B612'; src: url('../../systems/lab-instrument/fonts/b612-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'B612 Mono'; src: url('../../systems/lab-instrument/fonts/b612-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'B612 Mono'; src: url('../../systems/lab-instrument/fonts/b612-mono-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Pixelify Sans'; src: url('../../systems/diorama/fonts/pixelify-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; }
+  @font-face { font-family: 'Rubik'; src: url('../../systems/diorama/fonts/rubik-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 1200px; height: 380px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Light host frame (GitHub light mode) */
+  :root {
+    --frame-bg: #f6f7f5;
+    --frame-ink: #13181c;
+    --frame-muted: #525d66;
+    --frame-rule: #d0d5d9;
+  }
+  [data-theme="dark"] {
+    --frame-bg: #0d1117;
+    --frame-ink: #f0f3f0;
+    --frame-muted: #9aa5b1;
+    --frame-rule: #262e38;
+  }
+
+  .poster {
+    width: 1200px; height: 380px;
+    background: var(--frame-bg);
+    color: var(--frame-ink);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px 22px;
+    gap: 16px;
+  }
+  .top-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--frame-rule);
+  }
+  .top-title {
+    margin: 0;
+    font: 800 28px/1 'Schibsted Grotesk', sans-serif;
+    letter-spacing: -0.025em;
+  }
+  .top-sub {
+    margin: 0;
+    font: 500 14px/1 'IBM Plex Mono', monospace;
+    color: var(--frame-muted);
+  }
+
+  .quad {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .tile {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tile-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    line-height: 1;
+  }
+  .tile-name {
+    margin: 0;
+    line-height: 1.04;
+  }
+  .tile-desc {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .sw-strip {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .sw {
+    height: 10px;
+    flex: 1;
+  }
+
+  /* 1. ALPINE SURVEY */
+  .t-alpine {
+    background: #f5f6f2; color: #13181c;
+    border: 1px solid #6f7c85; border-radius: 2px;
+    background-image:
+      linear-gradient(to right, rgba(198,205,209,0.42) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(198,205,209,0.42) 1px, transparent 1px);
+    background-size: 28px 28px;
+    font-family: 'Schibsted Grotesk', sans-serif;
+  }
+  [data-theme="dark"] .t-alpine {
+    background-color: #101519; color: #f0f3f0; border-color: #6c7d8a;
+    background-image:
+      linear-gradient(to right, rgba(42,54,64,0.65) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(42,54,64,0.65) 1px, transparent 1px);
+  }
+  .t-alpine .accent { color: #1545c2; }
+  [data-theme="dark"] .t-alpine .accent { color: #6ea2ff; }
+  .t-alpine .muted { color: #525d66; }
+  [data-theme="dark"] .t-alpine .muted { color: #9eabb5; }
+  .t-alpine .tile-name { font: 700 28px/1.02 'Schibsted Grotesk', sans-serif; letter-spacing: -0.025em; }
+  .t-alpine .sw { border-radius: 1px; border: 1px solid rgba(128,128,128,0.28); }
+
+  /* 2. MEDITERRANEAN MONOGRAPH */
+  .t-mono {
+    background: #f4f1eb; color: #141d2b;
+    border: 1px solid #cbc3b6; border-top: 4px double #141d2b; border-radius: 0;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  [data-theme="dark"] .t-mono {
+    background: #0e1622; color: #f3f0ea;
+    border-color: #293a52; border-top: 4px double #f3f0ea;
+  }
+  .t-mono .accent { color: #8f1d38; }
+  [data-theme="dark"] .t-mono .accent { color: #ee6b86; }
+  .t-mono .muted { color: #58606d; }
+  [data-theme="dark"] .t-mono .muted { color: #a8b4c4; }
+  .t-mono .tile-name { font: 600 30px/1.02 'Source Serif 4', serif; letter-spacing: -0.015em; }
+  .t-mono .sw { border-radius: 0; border: 1px solid rgba(128,128,128,0.28); }
+
+  /* 3. LAB INSTRUMENT */
+  .t-lab {
+    background: #ecefe9; color: #141a17;
+    border: 1px solid #687870; border-radius: 4px;
+    padding: 0;
+    font-family: 'B612', sans-serif;
+  }
+  [data-theme="dark"] .t-lab {
+    background: #0f1513; color: #edf2ee; border-color: #657d73;
+  }
+  .t-lab .lab-bar {
+    height: 28px; padding: 0 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #c0cac3;
+    font: 400 10.5px/1 'B612 Mono', monospace;
+    background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(104,120,112,0.34) 3px, rgba(104,120,112,0.34) 4px);
+  }
+  [data-theme="dark"] .t-lab .lab-bar {
+    border-bottom-color: #293832;
+    background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(101,125,115,0.4) 3px, rgba(101,125,115,0.4) 4px);
+  }
+  .t-lab .lab-bar span { background: #ecefe9; padding: 2px 5px; }
+  [data-theme="dark"] .t-lab .lab-bar span { background: #0f1513; }
+  .t-lab .lab-in {
+    flex: 1; padding: 14px 16px 16px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: #f8faf6;
+  }
+  [data-theme="dark"] .t-lab .lab-in { background: #17211e; }
+  .t-lab .accent { color: #0b6e55; }
+  [data-theme="dark"] .t-lab .accent { color: #2fd1a3; }
+  .t-lab .muted { color: #4f5c55; }
+  [data-theme="dark"] .t-lab .muted { color: #9fb0a7; }
+  .t-lab .tile-name { font: 700 22px/1.1 'B612 Mono', monospace; letter-spacing: -0.02em; }
+  .t-lab .sw { border-radius: 2px; border: 1px solid rgba(128,128,128,0.28); }
+
+  /* 4. DIORAMA */
+  .t-dio {
+    background: #fff8e7; color: #2a2a33;
+    border: 2px solid #2a2a33; border-radius: 8px;
+    box-shadow: 0 5px 0 #2a2a33;
+    padding: 0;
+    font-family: 'Rubik', sans-serif;
+  }
+  [data-theme="dark"] .t-dio {
+    background: #1d1e27; color: #fff8e7;
+    border-color: #9f9ba8; box-shadow: 0 5px 0 #07080b;
+  }
+  .t-dio .dio-bar {
+    padding: 7px 10px 7px 12px;
+    background: #b64236; color: #ffffff;
+    border-bottom: 2px solid #2a2a33;
+    display: flex; align-items: center; justify-content: space-between;
+    font: 700 20px/1 'Pixelify Sans', sans-serif;
+  }
+  [data-theme="dark"] .t-dio .dio-bar {
+    background: #ef7467; color: #1d1e27; border-bottom-color: #9f9ba8;
+  }
+  .t-dio .dio-x {
+    width: 20px; height: 20px; background: #fff8e7; color: #2a2a33;
+    border: 2px solid #2a2a33; border-radius: 4px;
+    font: 700 12px/1 'Rubik', sans-serif; display: grid; place-items: center;
+  }
+  .t-dio .dio-in {
+    flex: 1; padding: 14px 16px 16px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .t-dio .accent { color: #b64236; }
+  [data-theme="dark"] .t-dio .accent { color: #ef7467; }
+  .t-dio .muted { color: #595854; }
+  [data-theme="dark"] .t-dio .muted { color: #c4beaf; }
+  .t-dio .tile-name { font: 700 26px/1.05 'Pixelify Sans', sans-serif; }
+  .t-dio .sw { border-radius: 3px; border: 1.5px solid #2a2a33; }
+  [data-theme="dark"] .t-dio .sw { border-color: #9f9ba8; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="top-bar">
+    <h1 class="top-title">TORRES.</h1>
+    <p class="top-sub">One WCAG AAA foundation · Four visual worlds · Self-hosted OFL fonts</p>
+  </header>
+
+  <main class="quad">
+    <!-- 01 ALPINE SURVEY -->
+    <section class="tile t-alpine">
+      <div class="tile-kicker">
+        <span style="display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px">
+          <svg width="20" height="20" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="2" fill="currentColor"/><path d="M7 8h9c5 0 9 3.4 9 8s-4 8-9 8H7z" fill="none" stroke="var(--c-inv,#f5f6f2)" stroke-width="3.5"/><rect x="22" y="21" width="5" height="5" fill="#1545c2" class="js-a1"/></svg>
+          DRYLINE <span class="accent">/</span> CH
+        </span>
+        <span class="muted" style="font-family:'IBM Plex Mono',monospace">+ 47°22'N</span>
+      </div>
+      <div>
+        <h2 class="tile-name">Alpine<br>Survey</h2>
+        <p class="tile-desc muted">Swisstopo cobalt, sharp 2px geometry, Schibsted Grotesk.</p>
+        <div class="sw-strip">
+          <span class="sw" style="background:#f5f6f2"></span>
+          <span class="sw" style="background:#101519"></span>
+          <span class="sw" style="background:#1545c2"></span>
+          <span class="sw" style="background:#6ea2ff"></span>
+          <span class="sw" style="background:#9c5c00"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 MEDITERRANEAN MONOGRAPH -->
+    <section class="tile t-mono">
+      <div class="tile-kicker">
+        <span style="font-family:'Source Serif 4',serif;font-weight:700;font-size:15px;letter-spacing:0.05em">FUET <em class="accent" style="font-weight:400;letter-spacing:0">ed.</em></span>
+        <span class="muted" style="font-family:'Source Serif 4',serif;font-style:italic;font-size:12px">№ 02 · ZRH × BCN</span>
+      </div>
+      <div>
+        <h2 class="tile-name">Mediterranean<br>Monograph</h2>
+        <p class="tile-desc muted">Linen, Prussian Midnight, Rioja Oxblood, Source Serif 4.</p>
+        <div class="sw-strip">
+          <span class="sw" style="background:#f4f1eb"></span>
+          <span class="sw" style="background:#0e1622"></span>
+          <span class="sw" style="background:#8f1d38"></span>
+          <span class="sw" style="background:#ee6b86"></span>
+          <span class="sw" style="background:#225588"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 LAB INSTRUMENT -->
+    <section class="tile t-lab">
+      <div class="lab-bar">
+        <span>[TORRES_OS.]</span>
+        <span>03 · active</span>
+      </div>
+      <div class="lab-in">
+        <div class="tile-kicker">
+          <span style="font:700 12px/1 'B612 Mono',monospace" class="accent">torres.swiss</span>
+          <span class="muted" style="font:400 10.5px/1 'B612 Mono',monospace">B612 + Mono</span>
+        </div>
+        <div>
+          <h2 class="tile-name">Lab<br>Instrument</h2>
+          <p class="tile-desc muted">Anodized putty, gunmetal pine, Viridian &amp; Amber.</p>
+          <div class="sw-strip">
+            <span class="sw" style="background:#ecefe9"></span>
+            <span class="sw" style="background:#0f1513"></span>
+            <span class="sw" style="background:#0b6e55"></span>
+            <span class="sw" style="background:#2fd1a3"></span>
+            <span class="sw" style="background:#e8a84a"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 DIORAMA -->
+    <section class="tile t-dio">
+      <div class="dio-bar">
+        <span>Sofa Lobby</span>
+        <span class="dio-x">×</span>
+      </div>
+      <div class="dio-in">
+        <div class="tile-kicker">
+          <span style="font-weight:600;font-size:12px" class="accent">sofa.fuet.ch</span>
+          <span class="muted" style="font-size:11px">2px ink · 3px lip</span>
+        </div>
+        <div>
+          <h2 class="tile-name">Diorama</h2>
+          <p class="tile-desc muted">Sunlit buttercream, brick red, Pixelify Sans &amp; Rubik.</p>
+          <div class="sw-strip">
+            <span class="sw" style="background:#fff8e7"></span>
+            <span class="sw" style="background:#2a2a33"></span>
+            <span class="sw" style="background:#b64236"></span>
+            <span class="sw" style="background:#f6c84a"></span>
+            <span class="sw" style="background:#4a9fd8"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+if (params.get('theme') === 'dark') {
+  document.documentElement.dataset.theme = 'dark';
+  document.documentElement.style.setProperty('--c-inv', '#101519');
+  document.querySelectorAll('.js-a1').forEach(el => el.setAttribute('fill', '#6ea2ff'));
+}
+</script>
+</body>
+</html>
