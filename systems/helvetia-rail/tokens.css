@@ -3,9 +3,9 @@
    Load foundation/foundation.css before this file. */
 
 :root, [data-theme="light"] {
-  --accent: #c81622;
+  --accent: #a60d18;
   --on-accent: #ffffff;
-  --link: #b8101c;
+  --link: #a60d18;
   --ink: #111417;
   --ink-muted: #525a62;
   --canvas: #f7f8f8;
@@ -16,7 +16,7 @@
   --selection: #fad4d7;
   --chart-2: #1b4b9c;
   --danger: #fce5e6;
-  --danger-line: #9e0e18;
+  --danger-line: #870a14;
   --caution: #f6ecd0;
   --caution-line: #785800;
   --backdrop: rgb(17 20 23 / 0.58);
@@ -25,9 +25,9 @@
 }
 
 [data-theme="dark"] {
-  --accent: #ff6670;
+  --accent: #ff736e;
   --on-accent: #14080a;
-  --link: #ff7a82;
+  --link: #ff736e;
   --ink: #f5f7f8;
   --ink-muted: #9fa8b2;
   --canvas: #111417;
@@ -69,9 +69,9 @@
 }
 
 [data-theme="hc-dark"] {
-  --accent: #ff99a0;
+  --accent: #ff9c98;
   --on-accent: #090b0d;
-  --link: #ff99a0;
+  --link: #ff9c98;
   --ink: #ffffff;
   --ink-muted: #ccd3da;
   --canvas: #090b0d;

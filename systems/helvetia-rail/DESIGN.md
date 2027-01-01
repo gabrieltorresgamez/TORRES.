@@ -11,10 +11,10 @@ description: >-
 colors:
   # Base values are the `light` theme. Every role also has `-dark`, `-hc-light`
   # and `-hc-dark` values; a theme swaps the whole set, never one token.
-  primary: "#c81622"
+  primary: "#a60d18"
   accent: "{colors.primary}"
   on-accent: "#ffffff"
-  link: "#b8101c"
+  link: "#a60d18"
   ink: "#111417"
   ink-muted: "#525a62"
   canvas: "#f7f8f8"
@@ -25,14 +25,14 @@ colors:
   selection: "#fad4d7"
   chart-2: "#1b4b9c"
   danger: "#fce5e6"
-  danger-line: "#9e0e18"
+  danger-line: "#870a14"
   caution: "#f6ecd0"
   caution-line: "#785800"
 
   # dark (station carbon)
-  accent-dark: "#ff6670"
+  accent-dark: "#ff736e"
   on-accent-dark: "#14080a"
-  link-dark: "#ff7a82"
+  link-dark: "#ff736e"
   ink-dark: "#f5f7f8"
   ink-muted-dark: "#9fa8b2"
   canvas-dark: "#111417"
@@ -66,9 +66,9 @@ colors:
   caution-line-hc-light: "#543c00"
 
   # hc-dark (WCAG AAA)
-  accent-hc-dark: "#ff99a0"
+  accent-hc-dark: "#ff9c98"
   on-accent-hc-dark: "#090b0d"
-  link-hc-dark: "#ff99a0"
+  link-hc-dark: "#ff9c98"
   ink-hc-dark: "#ffffff"
   ink-muted-hc-dark: "#ccd3da"
   canvas-hc-dark: "#090b0d"
@@ -244,7 +244,7 @@ components:
 Helvetia Rail is the Swiss transit and timetable system in the `TORRES.` collection, sitting alongside **Alpine Survey** for routing, mapping, and civic utility tools (such as testing an alternative Swiss-red visual direction on **`dryline.ch`**). It inherits every accessibility, motion, spacing, and theme-switching invariant from [`FOUNDATION.md`](../../FOUNDATION.md).
 
 - **Cultural provenance:** Swiss Federal Railway (SBB CFF FFS) platform signage, Josef Müller-Brockmann's International Typographic Style, and Hans Hilfiker's station clock discipline.
-- **Signal Red × InterRegio Blue data pairing:** Active routes, elevation lines, and primary actions use SBB Signal Red (`#c81622` light / `#ff6670` dark), freeing InterRegio Blue (`#1b4b9c` light / `#7ab2ff` dark) as `--chart-2` so rain bars and precipitation radar read naturally as water while keeping strong color-vision separation (`ΔE ≥ 55.9` in brand themes, `≥ 36.8` in HC).
+- **Signal Red × InterRegio Blue data pairing:** Active routes, elevation lines, and primary actions use SBB Signal Crimson (`#a60d18` light / `#ff736e` dark), tuned to stay legible over swisstopo lakes, forests, dark roads, and rain radar overlays (`> 4.5:1` light surfaces, `> 4.0:1` dark roads, `> 3.0:1` over radar). This frees InterRegio Blue (`#1b4b9c` light / `#7ab2ff` dark) as `--chart-2` so rain bars and precipitation radar read naturally as water while keeping strong color-vision separation (`ΔE ≥ 60.4` in brand themes, `≥ 42.0` in HC).
 - **Strict zero-radius geometry:** Every control, card, table edge, warning strip, and dialog uses `0px` corners, with flat enamel surfaces and crisp structural rules.
 
 ## Colors
@@ -253,9 +253,9 @@ Four themes sharing the universal `TORRES.` token contract (`light`, `dark`, `hc
 
 | Role | light | dark | hc-light | hc-dark | Use |
 | --- | --- | --- | --- | --- | --- |
-| `accent` (`primary`) | #c81622 | #ff6670 | #9e0b16 | #ff99a0 | SBB Signal Red: active routes, elevation profile, selected day, primary CTA, focus ring, top signal bar |
+| `accent` (`primary`) | #a60d18 | #ff736e | #9e0b16 | #ff9c98 | SBB Signal Crimson: active routes, elevation profile, selected day, primary CTA, focus ring, top signal bar |
 | `on-accent` | #ffffff | #14080a | #ffffff | #090b0d | Text and icons on `accent` fills |
-| `link` | #b8101c | #ff7a82 | #9e0b16 | #ff99a0 | Running-text links (always underlined; darkened slightly in light for extra body contrast) |
+| `link` | #a60d18 | #ff736e | #9e0b16 | #ff9c98 | Running-text links (always underlined; passes 7.3:1 in light and 7.0:1 in dark) |
 | `ink` | #111417 | #f5f7f8 | #090b0d | #ffffff | Station carbon (light) / Enamel white (dark) primary text and headings |
 | `ink-muted` | #525a62 | #9fa8b2 | #3a4148 | #ccd3da | Secondary text, captions, map attributions |
 | `canvas` | #f7f8f8 | #111417 | #ffffff | #090b0d | Enamel white (light) / Station carbon (dark) page ground |
@@ -264,14 +264,14 @@ Four themes sharing the universal `TORRES.` token contract (`light`, `dark`, `hc
 | `hairline` | #cfd6dc | #2a323b | #68737d | #7b8794 | Decorative 1px dividers, table row rules |
 | `border` | #68737d | #687584 | #3a4148 | #aab5c0 | Interactive control edges, axis lines, structural panel seams |
 | `selection` | #fad4d7 | #57181f | #fad4d7 | #631821 | Text selection fill |
-| `chart-2` | #1b4b9c | #7ab2ff | #10367a | #9cc6ff | InterRegio Blue: precipitation bars, rain radar, comparison series (Machado `ΔE ≥ 36.8` across P/D/T) |
+| `chart-2` | #1b4b9c | #7ab2ff | #10367a | #9cc6ff | InterRegio Blue: precipitation bars, rain radar, comparison series (Machado `ΔE ≥ 42.0` across P/D/T) |
 | `danger` | #fce5e6 | #3e1519 | #fce5e6 | #381014 | Blocker/hazard warning background (closed passes, storms) |
-| `danger-line` | #9e0e18 | #ff858d | #820812 | #ffadb3 | Danger left stripe, filled octagon icon, HC perimeter |
+| `danger-line` | #870a14 | #ff858d | #820812 | #ffadb3 | Danger left stripe, filled octagon icon, HC perimeter |
 | `caution` | #f6ecd0 | #33290e | #f6ecd0 | #2b2209 | Caution warning background (cold passes, wind, traffic) |
 | `caution-line` | #785800 | #e6c052 | #543c00 | #f2cf68 | Caution left stripe, triangle icon, HC perimeter |
 
 - **Separating Signal Red accent from Danger warnings:** Because `--accent` and `--danger-line` share the red hue family, never rely on color alone. Interactive controls are solid-filled (`--accent` + `--on-accent`) or bordered (`1px solid var(--border)`), whereas danger warnings are always non-interactive tinted panels (`--danger`) anchored by a filled octagon icon and a `4px` vertical `--danger-line` left stripe.
-- **No warm cream, no orange drift:** Keep neutrals strictly cool enamel/carbon (`#f7f8f8` / `#111417`) and keep red cool-crimson (`#c81622`), never vermilion, terracotta, or orange.
+- **No warm cream, no orange drift:** Keep neutrals strictly cool enamel/carbon (`#f7f8f8` / `#111417`) and keep red disciplined (`#a60d18` light / `#ff736e` dark), never vermilion, terracotta, or orange.
 
 ## Typography
 
@@ -302,7 +302,7 @@ Follows the 5-level elevation model in `FOUNDATION.md`.
 
 - **Strict `0px` corners:** `--radius: 0px` and `--radius-sm: 0px` everywhere (buttons, panels, inputs, warning banners, map controls, dialogs). No pills, no soft rounding, no gradients.
 - **Wordmark:** Site name in uppercase `Archivo Variable` 700 (`0.03em` tracking) with a Signal Red full stop (`DRYLINE.`, `TORRES.`)—optionally paired with a muted plain-text subtitle.
-- **Marks (`assets/`):** A sharp `32×32` (`rx="0"`) station-carbon square containing the bold initial in enamel white and a Signal Red (`#c81622`) signal bar in the bottom-right corner.
+- **Marks (`assets/`):** A sharp `32×32` (`rx="0"`) station-carbon square containing the bold initial in enamel white and a Signal Crimson (`#a60d18`) signal bar in the bottom-right corner and top strip.
 
 ## Components
 
