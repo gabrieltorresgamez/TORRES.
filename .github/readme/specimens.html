@@ -82,17 +82,55 @@
     --chart2:#e8ad4a; --danger:#471c20; --danger-line:#f58a8e; --caution:#362c11; --caution-line:#e0bc55;
   }
   .s-alpine .card-top { border-bottom: 1px solid var(--hairline); background: var(--soft); }
-  .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .day { padding: 6px 4px; text-align: center; border: 1px solid var(--hairline); border-radius: 2px; background: var(--canvas); }
-  .day.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .day b { display: block; font: 600 12px/1.2 'IBM Plex Mono', monospace; }
-  .day span { font-size: 11px; opacity: 0.85; }
-  .warn { position: relative; padding: 7px 10px 7px 13px; border-radius: 2px; font-size: 12.5px; background: var(--danger); overflow: hidden; }
+  /* Real Dryline segmented DayBar */
+  .dl-days {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    border: 1px solid var(--border); border-radius: 2px; background: var(--soft); overflow: hidden;
+  }
+  .dl-day {
+    padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    border-right: 1px solid var(--hairline); font-size: 10.5px; line-height: 1.15; color: var(--ink);
+  }
+  .dl-day:last-child { border-right: 0; }
+  .dl-day.on { background: var(--accent); color: var(--on-accent); border-right-color: var(--accent); }
+  .dl-day .dt { font-size: 10px; opacity: 0.8; }
+  .dl-day svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .dl-day .wd { font-weight: 600; font-size: 10.5px; }
+
+  /* Real Dryline RideChart (elevation polygon + segmented rain bar strip) */
+  .dl-chart {
+    display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px;
+  }
+  .dl-axis {
+    display: flex; flex-direction: column; justify-content: space-between;
+    height: 46px; text-align: right; font: 500 9.5px/1 'IBM Plex Mono', monospace; color: var(--muted);
+  }
+  .dl-plot { display: flex; flex-direction: column; }
+  .dl-plot svg { display: block; width: 100%; height: 46px; border-bottom: 1px solid var(--border); }
+  .dl-bars {
+    display: flex; height: 18px; border-bottom: 1px solid var(--border);
+  }
+  .dl-bars span { flex: 1; display: flex; align-items: flex-end; }
+  .dl-bars i {
+    width: 100%; border-top: 2px solid var(--chart2);
+    background: linear-gradient(to top, var(--chart2) var(--cert, 100%), color-mix(in srgb, var(--chart2) 28%, transparent) 0);
+  }
+  .dl-bars b { width: 100%; border-bottom: 2.5px dotted var(--chart2); }
+  .dl-dist {
+    grid-column: 2; display: flex; justify-content: space-between; align-items: center;
+    font: 500 9.5px/1.2 'IBM Plex Mono', monospace; color: var(--muted); margin-top: 2px;
+  }
+
+  .warn {
+    position: relative; padding: 6px 9px 6px 12px; border-radius: 2px; font-size: 11.5px; line-height: 1.3;
+    background: var(--danger); overflow: hidden; display: flex; align-items: center; gap: 6px;
+  }
   .warn::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3.5px; background: var(--danger-line); }
   .warn.caut { background: var(--caution); }
   .warn.caut::before { background: var(--caution-line); }
+  .warn svg { flex-shrink: 0; }
   .a-btn-row { display: flex; gap: 8px; align-items: center; margin-top: auto; }
-  .a-btn { padding: 8px 14px; border-radius: 2px; font: 600 13px/1 'Schibsted Grotesk', sans-serif; border: 1px solid transparent; }
+  .a-btn { padding: 7px 13px; border-radius: 2px; font: 600 12.5px/1 'Schibsted Grotesk', sans-serif; border: 1px solid transparent; }
   .a-btn.p { background: var(--accent); color: var(--on-accent); }
   .a-btn.s { background: var(--canvas); color: var(--ink); border-color: var(--border); }
 
@@ -205,32 +243,54 @@
       <strong style="font-size:13.5px">DRYLINE <span style="color:var(--accent)">/</span> CH</strong>
       <span style="font:500 11px/1 'IBM Plex Mono',monospace;color:var(--muted)">systems/alpine-survey · dryline.ch</span>
     </div>
-    <div class="card-body">
-      <div class="days">
-        <div class="day"><span>Fri</span><b>64%</b></div>
-        <div class="day on"><span>Sat</span><b>94%</b></div>
-        <div class="day"><span>Sun</span><b>79%</b></div>
-        <div class="day"><span>Mon</span><b>38%</b></div>
-        <div class="day"><span>Tue</span><b>86%</b></div>
+    <div class="card-body" style="gap:10px">
+      <div class="dl-days">
+        <div class="dl-day"><span class="dt">Fri 4</span><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.9A6 6 0 0 0 6.2 11 3.6 3.6 0 0 0 7 18Z"/></svg><span class="wd">Dry</span></div>
+        <div class="dl-day on"><span class="dt">Sat 5</span><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><span class="wd">Sun</span></div>
+        <div class="dl-day"><span class="dt">Sun 6</span><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2 2 0 1 1-2 2"/></svg><span class="wd">Wind</span></div>
+        <div class="dl-day"><span class="dt">Mon 7</span><svg viewBox="0 0 24 24"><path d="M7 15h10a4 4 0 0 0 .6-7.9A6 6 0 0 0 6.2 8 3.6 3.6 0 0 0 7 15Zm1.5 3-1 3m5-3-1 3m5-3-1 3"/></svg><span class="wd">Rain</span></div>
+        <div class="dl-day"><span class="dt">Tue 8</span><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2m0 16v2M2 12h2m16 0h2"/></svg><span class="wd">Dry</span></div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center">
-        <div>
-          <div style="font:700 19px/1.12 'Schibsted Grotesk',sans-serif;margin-bottom:6px">Brünig · Susten · Furka</div>
-          <div style="font:500 11.5px/1.2 'IBM Plex Mono',monospace;color:var(--muted)">268 km · 4h 35m · 2,429 m</div>
+
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+        <div style="font:700 18px/1.12 'Schibsted Grotesk',sans-serif">Brünig · Susten · Furka</div>
+        <div style="font:500 11px/1 'IBM Plex Mono',monospace;color:var(--muted)">268 km · 4h 35m</div>
+      </div>
+
+      <!-- Authentic Dryline RideChart: elevation polygon + segmented rain bars underneath -->
+      <div class="dl-chart">
+        <div class="dl-axis"><span>2,429 m</span><span>408 m</span></div>
+        <div class="dl-plot">
+          <svg viewBox="0 0 400 46" preserveAspectRatio="none">
+            <polygon points="0,46 0,40 48,32 96,36 154,10 198,20 248,4 298,24 348,11 400,40 400,46" fill="var(--soft)"/>
+            <polyline points="0,40 48,32 96,36 154,10 198,20 248,4 298,24 348,11 400,40" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <div class="dl-bars">
+            <span></span>
+            <span><b></b></span>
+            <span><i style="height:35%;--cert:55%"></i></span>
+            <span><i style="height:78%;--cert:62%"></i></span>
+            <span><i style="height:52%;--cert:40%"></i></span>
+            <span><b></b></span>
+            <span></span>
+            <span></span>
+          </div>
         </div>
-        <svg width="100%" height="58" viewBox="0 0 220 58" style="background:var(--soft);border:1px solid var(--hairline);border-radius:2px;padding:4px">
-          <path d="M6 48 L42 36 L82 14 L124 28 L164 10 L214 44" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M6 50 L58 46 L112 38 L166 42 L214 48" fill="none" stroke="var(--chart2)" stroke-width="1.8" stroke-dasharray="4 3" stroke-linejoin="round"/>
-        </svg>
+        <div class="dl-dist">
+          <span>0 km</span>
+          <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:10px">Elevation &amp; rain along the ride</span>
+          <span>268 km</span>
+        </div>
       </div>
+
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <div class="warn"><strong>Furkapass closed</strong> — snow > 2,100 m</div>
-        <div class="warn caut"><strong>Gusty at Grimsel</strong> — 42 km/h</div>
+        <div class="warn"><svg width="13" height="13" viewBox="0 0 16 16"><polygon points="5,1 11,1 15,5 15,11 11,15 5,15 1,11 1,5" fill="var(--danger-line)"/><rect x="7.2" y="4.2" width="1.6" height="4.8" fill="#fff"/><rect x="7.2" y="10.2" width="1.6" height="1.6" fill="#fff"/></svg><span><strong>Furka closed</strong> — snow</span></div>
+        <div class="warn caut"><svg width="13" height="13" viewBox="0 0 16 16"><polygon points="8,1.5 15,14 1,14" fill="var(--caution-line)"/><rect x="7.2" y="5.5" width="1.6" height="4.2" fill="#fff"/><rect x="7.2" y="10.8" width="1.6" height="1.5" fill="#fff"/></svg><span><strong>Gusty Grimsel</strong> — 42 km/h</span></div>
       </div>
+
       <div class="a-btn-row">
         <span class="a-btn p">Open in Google Maps</span>
         <span class="a-btn s">Download GPX</span>
-        <span style="margin-left:auto;font:500 11px/1 'IBM Plex Mono',monospace;color:var(--muted)">CVD ΔE 68–125</span>
       </div>
     </div>
   </section>
